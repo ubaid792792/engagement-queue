@@ -1,1 +1,208 @@
-https://storage.googleapis.com/wajo-ai-agentnet-uploads-nam4/users/5fb71747-6bb3-43c5-8cdf-7bbc503d12a5/sessions/4c775f58-2dc6-4c37-819c-c93d403c9052/534996fc-466e-5d83-8fa4-0d3f96f875d0/new.html?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=agentnet-runtime%40wajo-ai.iam.gserviceaccount.com%2F20261203%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261203T233752Z&X-Goog-Expires=899&X-Goog-Signature=6ebddd93d583012b663cc0f5fd5a64c569e40d0d317311d42280b6e71a6a2e5ecfc42ad5e703b64ec5600118f0beb534a3e26f8a386604424553e253c88f6fce8412648187220e8350afd7cc1e9fefe0abe092b77c32bd3ccebacf74925a4536992376bb64fa6f639c66c1884d8cc86ce04d59dbea971748e862634b2b19b1aca7c1ea5146f8c3c867f5d698ddb9f5785bb2b380dca68d83617855ad8aeee45dc4fb9039f4b24ca7050d9966186ad95ec4a2ad68e59ff48ff1989d79bac50d16e92c494da558128781507835c24ef2cd098bed33d69078228fed27f4c1342c82cf8582ddf79dca4b2069247a225d453c5129ed23d850582be0e2f6cfdc9257f5&X-Goog-SignedHeaders=host&response-content-type=text%2Fhtml
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engagement Queue</title>
+<style>
+  :root { --blue:#1d9bf0; --li:#0a66c2; --bg:#f4f6f8; --card:#fff; --ink:#0f1419; --mut:#536471; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { background:var(--ink); color:#fff; padding:14px 20px 0; }
+  header h1 { margin:0; font-size:18px; }
+  header .sub { font-size:12px; color:#9db3c6; margin-top:2px; padding-bottom:10px; }
+  .tabbar { display:flex; max-width:680px; margin:0 auto; }
+  .tab { flex:1; padding:10px 4px 12px; text-align:center; font-size:14px; font-weight:600;
+    cursor:pointer; background:none; border:none; color:#8aa0b2; border-bottom:3px solid transparent; }
+  .tab.active { color:#fff; border-bottom-color:var(--blue); }
+  .tab .n { font-size:11px; font-weight:600; opacity:.8; margin-left:4px; }
+  .subtabs { display:flex; max-width:680px; margin:0 auto; gap:8px; padding:10px 0 12px; }
+  .subtab { padding:6px 16px; font-size:13px; font-weight:600; border-radius:999px;
+    border:1px solid #33455a; background:transparent; color:#8aa0b2; cursor:pointer; }
+  .subtab.active { background:#33455a; color:#fff; border-color:#33455a; }
+  .subtab .n { font-size:11px; font-weight:600; opacity:.85; margin-left:4px; }
+  main { max-width:680px; margin:0 auto; padding:6px 14px 60px; }
+  .batch-head { font-size:13px; font-weight:700; color:var(--mut); text-transform:uppercase;
+    letter-spacing:.04em; margin:20px 4px 8px; }
+  .item { background:var(--card); border:1px solid #e3e8ee; border-radius:12px;
+    padding:14px 16px; margin:10px 0; }
+  .topic { font-size:14px; font-weight:600; margin-bottom:8px; }
+  .chip { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; margin-right:8px; }
+  .chip-x { background:#e8f3fd; color:var(--blue); }
+  .chip-li { background:#e7eff8; color:var(--li); }
+  .reply { font-size:15px; line-height:1.45; background:#f0f7fd; border:1px solid #d7e7f5;
+    border-radius:8px; padding:10px 12px; margin-bottom:10px; white-space:pre-wrap; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .btn { appearance:none; border:1px solid #cfd9e0; background:#fff; color:var(--mut);
+    font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer;
+    text-decoration:none; display:inline-block; }
+  .btn.mark.marked { background:#0a7d38; border-color:#0a7d38; color:#fff; }
+  .btn.copy.copied { background:#eef2f5; border-color:#cfd9e0; color:var(--mut); }
+  .empty { text-align:center; color:var(--mut); padding:50px 0; font-size:15px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Engagement Queue</h1>
+  <div class="sub">LinkedIn / X &middot; Updated every 2 hours</div>
+  <div class="tabbar">
+    <button class="tab active" id="tab-pending" data-view="pending">Pending<span class="n" id="n-pending"></span></button>
+    <button class="tab" id="tab-completed" data-view="completed">Completed<span class="n" id="n-completed"></span></button>
+  </div>
+  <div class="subtabs" id="subtabs">
+    <button class="subtab active" id="subtab-x" data-platform="X">X<span class="n" id="n-sub-x"></span></button>
+    <button class="subtab" id="subtab-li" data-platform="LinkedIn">LinkedIn<span class="n" id="n-sub-li"></span></button>
+  </div>
+</header>
+
+<main id="list"></main>
+<div id="store" style="display:none">
+<div class="item" data-id="x-2127876625194733658" data-batch="Batch 2" data-batch-label="Batch 2 &mdash; Wed, Dec 2, 2026" data-platform="X">
+  <div class="topic"><span class="chip chip-x">X</span>Rubens Soto (@rubenssoto_ai) - Amazon&#39;s open-weights Ergo model vs Opus 5.5 on coding</div>
+  <div class="reply" id="r-x-2127876625194733658">Open weights changing the game for agent work. The long-horizon gap is the interesting part: short coding tasks are a solved race now, what separates models is holding context and a plan across a 30-minute run. Anyone benchmarking it on real agent workflows yet?</div>
+  <div class="actions">
+    <button class="btn copy" data-target="r-x-2127876625194733658">Copy</button>
+    <button class="btn mark" data-id="x-2127876625194733658">Mark</button>
+    <a class="btn open" href="https://x.com/rubenssoto_ai/status/2127876625194733658" target="_blank" rel="noopener">Open Post</a>
+    <button class="btn done" data-id="x-2127876625194733658">Completed</button>
+    <button class="btn undo" data-id="x-2127876625194733658">Undo</button>
+  </div>
+</div>
+
+</div>
+<script>
+(function () {
+  var KEY = "wajo-eng-queue-done-v1";
+  var KEY_MARK = "wajo-eng-queue-mark-v1";
+  var done = {};
+  var marks = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
+  try { marks = JSON.parse(localStorage.getItem(KEY_MARK) || "{}"); } catch (e) { marks = {}; }
+  function save() { localStorage.setItem(KEY, JSON.stringify(done)); }
+  function saveMarks() { localStorage.setItem(KEY_MARK, JSON.stringify(marks)); }
+  var view = "pending";
+  var subPlatform = "X";
+  var list = document.getElementById("list");
+  var store = document.getElementById("store");
+  var subtabs = document.getElementById("subtabs");
+
+  function render() {
+    var all = Array.prototype.slice.call(store.querySelectorAll(".item"));
+    var pending = [], completed = [];
+    var nowTs = Date.now(), CUT = 48 * 60 * 60 * 1000;
+    all.forEach(function (el) {
+      var d = done[el.getAttribute("data-id")];
+      if (!d) pending.push(el);
+      else if (d === true || (nowTs - d) < CUT) completed.push(el);
+      else { if (el.parentNode) el.parentNode.removeChild(el); }
+    });
+    document.getElementById("n-pending").textContent = "(" + pending.length + ")";
+    document.getElementById("n-completed").textContent = "(" + completed.length + ")";
+    var nx = 0, nli = 0;
+    pending.forEach(function (el) {
+      if (el.getAttribute("data-platform") === "X") nx++;
+      else nli++;
+    });
+    document.getElementById("n-sub-x").textContent = "(" + nx + ")";
+    document.getElementById("n-sub-li").textContent = "(" + nli + ")";
+    var shown;
+    if (view === "pending") {
+      subtabs.style.display = "";
+      shown = pending.filter(function (el) { return el.getAttribute("data-platform") === subPlatform; });
+    } else {
+      subtabs.style.display = "none";
+      shown = completed;
+    }
+    list.innerHTML = "";
+    if (!shown.length) {
+      list.innerHTML = '<div class="empty">' +
+        (view === "pending" ? "Nothing pending in " + subPlatform + " right now." : "No completed items yet.") + "</div>";
+      return;
+    }
+    var lastBatch = null;
+    shown.forEach(function (src) {
+      var b = src.getAttribute("data-batch");
+      if (b !== lastBatch) {
+        var head = document.createElement("div");
+        head.className = "batch-head";
+        head.innerHTML = src.getAttribute("data-batch-label");
+        list.appendChild(head);
+        lastBatch = b;
+      }
+      list.appendChild(src.cloneNode(true));
+    });
+    list.querySelectorAll(".btn.done").forEach(function (b) { b.style.display = ""; });
+    list.querySelectorAll(".btn.undo").forEach(function (b) { b.style.display = "none"; });
+    list.querySelectorAll(".btn.mark").forEach(function (b) {
+      b.classList.toggle("marked", !!marks[b.getAttribute("data-id")]);
+    });
+    if (view === "completed") {
+      list.querySelectorAll(".btn.done").forEach(function (b) { b.style.display = "none"; });
+      list.querySelectorAll(".btn.undo").forEach(function (b) { b.style.display = ""; });
+    }
+  }
+
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      view = t.getAttribute("data-view");
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      render();
+    });
+  });
+
+  document.querySelectorAll(".subtab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      subPlatform = t.getAttribute("data-platform");
+      document.querySelectorAll(".subtab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      render();
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest(".btn") : null;
+    if (!t) return;
+    if (t.classList.contains("mark")) {
+      var mid = t.getAttribute("data-id");
+      if (marks[mid]) { delete marks[mid]; t.classList.remove("marked"); }
+      else { marks[mid] = true; t.classList.add("marked"); }
+      saveMarks();
+    } else if (t.classList.contains("done")) {
+      done[t.getAttribute("data-id")] = Date.now();
+      save();
+      render();
+    } else if (t.classList.contains("undo")) {
+      delete done[t.getAttribute("data-id")];
+      save();
+      render();
+    } else if (t.classList.contains("copy")) {
+      var card = t.closest(".item");
+      var text = card.querySelector(".reply").textContent.trim();
+      var finish = function () {
+        t.textContent = "Copied";
+        t.classList.add("copied");
+        setTimeout(function () { t.textContent = "Copy"; t.classList.remove("copied"); }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish, function () { fallbackCopy(text, finish); });
+      } else { fallbackCopy(text, finish); }
+    }
+  });
+
+  function fallbackCopy(text, finish) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); finish(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  render();
+})();
+</script>
+
+</body>
+</html>
