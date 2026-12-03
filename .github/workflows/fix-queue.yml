@@ -1,0 +1,31 @@
+name: Fix queue page (one-off)
+on:
+  push:
+    paths:
+      - 'fix-24.marker'
+permissions:
+  contents: write
+concurrency:
+  group: fix-queue
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    env:
+      QUEUE_FILE: index.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore good page from Batch 24 apply commit
+        run: git show 7ec928c6de9d4542df72492d8275132af75f6c7b:index.html > index.html
+      - name: Swap Congedo card for Ryan Allis card
+        run: python3 fix_swap.py
+      - name: Commit and push
+        run: |
+          git config user.name "Fo"
+          git config user.email "fo@wajo.ai"
+          git add index.html
+          git rm -f fix-24.marker
+          git commit -m "Fix: swap Congedo for Ryan Allis (Batch 24)"
+          git push
