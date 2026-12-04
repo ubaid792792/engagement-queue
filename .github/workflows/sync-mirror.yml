@@ -1,0 +1,33 @@
+name: Sync mirror page
+
+on: push
+
+concurrency:
+  group: sync-mirror
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Sync index.html from canonical pages repo
+        run: |
+          set -e
+          sleep 15
+          curl -fsSL --retry 4 --retry-delay 5 "https://raw.githubusercontent.com/ubaid792792/ubaid792792.github.io/main/engagement-queue/index.html?t=$(date +%s)" -o /tmp/canonical.html || true
+          if [ ! -s /tmp/canonical.html ]; then echo "Canonical fetch failed"; exit 0; fi
+          size=$(wc -c < /tmp/canonical.html)
+          echo "Canonical bytes: $size"
+          if [ "$size" -lt 50000 ]; then echo "Canonical looks wrong; skipping"; exit 0; fi
+          cp /tmp/canonical.html index.html
+          if git diff --quiet index.html; then echo "No change"; exit 0; fi
+          git config user.name "queue-assembler"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          git commit -m "Sync index.html from canonical queue page"
+          git push
